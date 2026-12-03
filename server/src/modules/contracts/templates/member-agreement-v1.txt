@@ -1,0 +1,41 @@
+ADDIS DIGITAL EKUB ASSOCIATION
+MEMBER AGREEMENT OF DUTIES AND FINANCIAL OBLIGATIONS
+Template version 1.0
+
+1. PARTIES
+This Agreement is made between the Addis Digital Ekub Association ("the Association"), Merkato, Addis Ababa, and the member whose details are recorded with this Agreement ("the Member").
+
+2. PURPOSE
+The Member joins one or more Equb groups operated by the Association. Each group is a rotating savings and credit association in which every member contributes a fixed amount at a fixed interval, and one member receives the pooled sum each round through a lottery draw, until every member has received the pool exactly once.
+
+3. CONTRIBUTIONS
+3.1 The Member shall pay the fixed contribution amount of each group on or before the due date of every round, for the full cycle of the group, whether or not the Member has already won.
+3.2 The contribution amount and cycle interval of a group are fixed when the group is created and cannot change once the first round has begun.
+3.3 A contribution is recorded only when payment is confirmed: by the Chapa payment gateway for digital payments, or by a Record Officer for cash payments. A receipt is issued for every recorded contribution.
+
+4. LATE PAYMENT AND PENALTIES
+4.1 A contribution confirmed after the due date but within the grace period (currently 7 days) is LATE. A contribution not confirmed by the end of the grace period is OVERDUE.
+4.2 A late or overdue contribution incurs a penalty of 5% of the contribution amount for each cycle it remains unpaid, accumulating until it is paid in full.
+4.3 Three consecutive overdue contributions cause the Member to be flagged for blacklist review by the Equb Manager.
+
+5. LOTTERY
+5.1 Only members with no overdue contributions are eligible for a draw. A member can win only once per group cycle.
+5.2 Winners are selected by a cryptographically secure random process. The seed, the list of eligible members and a SHA-256 hash of the result are permanently recorded and may be verified by the Auditor.
+
+6. PAYOUT
+6.1 The pooled sum is paid to the winner only after the draw result is recorded, any required guarantor co-signature is collected, and the Equb Manager has approved the payout.
+6.2 Payouts are transferred to the payout account recorded with this Agreement through the Chapa Transfer API, or paid in cash where approved. The Member is responsible for keeping that account valid.
+
+7. EARLY WINNERS AND GUARANTORS
+A Member who wins within the first 30% of the rounds of a cycle is an Early Winner and must nominate a guarantor who co-signs a guarantor agreement accepting joint liability for the Member's remaining contributions. The payout is not released until the guarantor has signed.
+
+8. EXIT AND DEFAULT
+8.1 A Member who has not yet won may exit a group voluntarily but forfeits all contributions paid to that group.
+8.2 A Member who has received a payout may not withdraw from the group. Withdrawal or default after payout results in immediate blacklisting and activation of the guarantor's joint liability where applicable.
+8.3 Blacklisting applies across all groups operated by the Association and is removed only by the Equb Manager with a recorded justification.
+
+9. RECORDS AND PRIVACY
+The Association keeps member records, signatures and transaction references in a secured database. Every change is recorded in an audit log. The Member may view their own contribution history, receipts, lottery results and payouts through the Member Portal.
+
+10. ELECTRONIC SIGNATURE
+By signing electronically, the Member confirms that they have read and understood this Agreement and accept its terms. The signature, the date and time, the signer's IP address and device information, and a fingerprint of this exact text are stored with this Agreement.

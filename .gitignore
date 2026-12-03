@@ -1,0 +1,15 @@
+node_modules/
+.env
+# Member data and secrets never go to the repository (README: Packaging)
+storage/signatures/*
+storage/receipts/*
+storage/reports/*
+storage/photos/*
+backups/*
+!**/.gitkeep
+# Office lock files
+~$*
+# Postman run reports contain request bodies (passwords) and tokens
+postman/*.html
+# Editor settings
+.vscode/

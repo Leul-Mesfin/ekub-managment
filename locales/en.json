@@ -1,0 +1,49 @@
+{
+  "app": {
+    "name": "Addis Digital Ekub",
+    "fullName": "Web-Based Ekub Management System",
+    "org": "Addis Digital Ekub Association"
+  },
+  "auth": {
+    "invalidCredentials": "The username or password is incorrect.",
+    "locked": "This account is locked after five failed sign-in attempts. Try again in {minutes} minute(s).",
+    "suspended": "This account has been suspended. Contact the Equb Manager.",
+    "resetSent": "If an account exists for that email address, a password reset link has been sent.",
+    "resetInvalid": "This password reset link is invalid or has expired.",
+    "passwordChanged": "Your password has been changed."
+  },
+  "members": {
+    "duplicateId": "A person with this national ID number is already registered.",
+    "blacklisted": "This national ID is on the platform blacklist. Registration is blocked (BR-M-03).",
+    "signatureEmpty": "A valid signature is required. Ask the member to sign on the pad.",
+    "accountNotVerified": "The Chapa payout account could not be verified. Registration is blocked until a valid account is provided."
+  },
+  "contributions": {
+    "roundClosed": "This round is not accepting contributions. Select an open round.",
+    "alreadyPaid": "This member has already paid the full contribution for this round.",
+    "mismatch": "The amount does not match the required amount of ETB {expected}.",
+    "notMember": "This member is not an active member of the selected group."
+  },
+  "payouts": {
+    "guarantorMissing": "This is an early winner. A guarantor must co-sign before the payout can be approved (BR-G-03).",
+    "accountUnverified": "The winner's Chapa payout account is not verified. Payout is blocked.",
+    "notPending": "This payout is not awaiting approval."
+  },
+  "notifications": {
+    "contributionConfirmedTitle": "Contribution confirmed",
+    "contributionConfirmedBody": "Your contribution of ETB {amount} for {group}, round {round}, was confirmed. Receipt {receipt}.",
+    "winnerTitle": "You won the lottery draw",
+    "winnerBody": "You were drawn as the winner of {group}, round {round}. {extra}",
+    "earlyWinnerExtra": "As an early winner you must nominate a guarantor who co-signs before your payout is released.",
+    "payoutTitle": "Payout disbursed",
+    "payoutBody": "ETB {amount} for {group}, round {round}, has been transferred to your account. Reference {ref}.",
+    "payoutFailedTitle": "Payout transfer failed",
+    "payoutFailedBody": "Chapa transfer for payout #{id} failed with code {code}. Manual resolution is required.",
+    "flaggedTitle": "Member flagged for blacklist review",
+    "flaggedBody": "{name} ({code}) has {count} consecutive overdue contributions.",
+    "blacklistedTitle": "Member blacklisted",
+    "liabilityBody": "Dear {name}, joint liability has been activated for the remaining contributions of {principal}, as agreed in your guarantor agreement.",
+    "drawContestedTitle": "Lottery draw could not run",
+    "drawContestedBody": "{group}, round {round}: no eligible members were found. The round is marked CONTESTED."
+  }
+}

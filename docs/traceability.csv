@@ -1,0 +1,60 @@
+Requirement,Description,Implementation
+FR-1.1,Authenticate by username/email and password,server/src/modules/auth/auth.service.js login()
+FR-1.2,Signed JWT with 30-minute expiry,auth.service.js issueToken(); config/env.js jwt.expiresInSeconds
+FR-1.3,RBAC on every endpoint,middleware/auth.js requireRole(); every *.routes.js
+FR-1.4,Lock account 15 minutes after 5 failed attempts,auth.repository.js recordFailure(); auth.service.js login()
+FR-1.5,Password reset by one-time emailed token,auth.service.js forgotPassword()/resetPassword(); password_resets table
+FR-2.1,Record Officer creates member profile,members.service.js register(); public/js/pages/register.js
+FR-2.2,National ID uniqueness and blacklist check,members.service.js validateCandidate()
+FR-2.3,Display contract; read and acknowledge before signing,register.js step 2 (scroll-to-end + acceptance)
+FR-2.4,Canvas signature stored as immutable image,public/js/signature-pad.js; contracts/signature.js store()
+FR-2.5,Verify Chapa payout account at onboarding,chapa.service.js verifyAccount(); members.service.js register()
+FR-2.6,Assign member to one or more groups,members.service.js register()/assignToGroup()
+FR-3.1,Admin creates group,groups.service.js create()
+FR-3.2,Freeze parameters once first round begins,groups.service.js start()/update()
+FR-3.3,Roster with contribution status,groups.service.js detail(); public/js/pages/group.js
+FR-3.4,Close group when every member received one payout,groups.service.js closeIfComplete()
+FR-4.1,Member generates Chapa checkout URL,contributions.service.js initiateChapa()
+FR-4.2,Process webhook and verify signature,chapa.routes.js webhookRouter; contributions.service.js confirmChapaPayment()
+FR-4.3,Receipt with Chapa tx_ref at confirmation,core/receipts.js issueContributionReceipt()
+FR-4.4,Running pool total per round,rounds.repository.js recomputePool()
+FR-4.5,Flag LATE and accrue penalties,contributions.rules.js classify()/penaltyFor()
+FR-4.6,Member views own history with Chapa refs,public/js/pages/member-history.js
+FR-4.7,Auditor views all contributions read-only,public/js/pages/contributions.js (auditor)
+FR-5.1,Draw on scheduled date once contributions finalized,lottery.service.js runDueDraws(); rounds.service.js advanceStatuses()
+FR-5.2,Eligible pool restricted,lottery.service.js repo.eligible()
+FR-5.3,CSPRNG selection; record seed and SHA-256 hash,lottery.rules.js newSeed()/deriveIndex()/resultHash()
+FR-5.4,Immutable draw record,lottery_results table + trg_lottery_no_update/no_delete + grants
+FR-5.5,Winner displayed on Member Portal,public/js/pages/lottery.js (member)
+FR-6.1,Early winner = first 30% of rounds,lottery.rules.js isEarlyWinner()
+FR-6.2,Early winner nominates guarantor,contracts.service.js coSignGuarantor(); public/js/pages/guarantor.js
+FR-6.3,Guarantor co-signing form and signature,contracts.service.js coSignGuarantor()
+FR-6.4,Block payout until co-signature,payouts.service.js assertGates()
+FR-7.1,Payout queue sorted by draw date,payouts.service.js queue()
+FR-7.2,Explicit Admin approval,payouts.service.js approve()
+FR-7.3,Call Chapa Transfer API; store transfer ref,chapa.service.js transfer(); payouts.service.js disburseViaChapa()
+FR-7.4,Permanent payout receipt,core/receipts.js issuePayoutReceipt()
+FR-7.5,Notify winner on Member Portal,payouts.service.js finalize()
+FR-7.6,DISBURSEMENT_FAILED with Chapa error code,payouts.service.js disburseViaChapa()
+FR-8.1,Nightly overdue scan and penalty accrual,penalty.service.js runNightly(); scheduler 00:00 EAT
+FR-8.2,Flag three consecutive overdue,penalty.service.js runNightly(); contributions.rules.js leadingOverdue()
+FR-8.3,Auto-blacklist post-payout defaulter and notify guarantor,blacklist.service.js blacklistPostPayoutDefaulter()
+FR-8.4,Block registration of blacklisted national ID,members.service.js validateCandidate()
+FR-9.1,Reports on demand,reports.service.js REPORTS
+FR-9.2,Export to PDF and CSV,reports/export.js toPdf()/toCsv()
+FR-9.3,Immutable audit log,audit.service.js record(); audit_log grants + triggers
+FR-9.4,Audit log filters,audit.repository.js buildFilter(); public/js/pages/audit.js
+NFR-SEC-02,bcrypt cost 12,auth.service.js BCRYPT_COST
+NFR-SEC-03,Parameterized SQL,core/db.js query(); all repositories
+NFR-SEC-04,30-minute inactivity timeout,public/js/api.js IDLE_MS; /auth/refresh
+NFR-SEC-05,OWASP mitigations incl. CSP,app.js helmet configuration
+NFR-SEC-06,Webhook HMAC verification; 401 on failure,chapa.service.js verifyWebhookSignature(); chapa.routes.js verify-before-confirm
+NFR-SEC-07,Chapa keys only in environment,config/env.js; .env (not committed)
+NFR-REL-02,Nightly encrypted backup with 30-day retention offsite,scheduler/backup.js runBackup() copyOffsite() (BACKUP_OFFSITE_REMOTE)
+NFR-REL-04,Transfer retries with exponential backoff (3),chapa.service.js transfer(); payouts.service.js resumeStale(); server/tests/fixes.test.js
+NFR-USE-02,Inline plain-English field errors,core/validate.js; public/js/ui.js showErrors()
+NFR-USE-03,Usable from 360 px,public/css/app.css media queries
+NFR-AUDIT-01,Insert-only audit log at DB level,db/migrate.js GRANTS; 002_integrity_triggers.sql
+NFR-AUDIT-02,Signature with IP / user agent / server timestamp,contracts table; contracts.service.js
+NFR-AUDIT-03,tx_ref and transfer_ref retrievable by Auditor,reports chapa-transactions; public/js/pages/payments.js (auditor)
+NFR-MAIN-02,Service functions covered by tests,server/tests/*.test.js (unit); server/tests/e2e (end-to-end, 109 checks)

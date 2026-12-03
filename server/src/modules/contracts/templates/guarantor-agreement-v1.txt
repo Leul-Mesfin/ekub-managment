@@ -1,0 +1,22 @@
+ADDIS DIGITAL EKUB ASSOCIATION
+GUARANTOR AGREEMENT - JOINT LIABILITY FOR AN EARLY WINNER
+Template version 1.0
+
+1. PARTIES
+This Agreement is made between the Addis Digital Ekub Association ("the Association"), the Early Winner named in this record ("the Member"), and the guarantor whose details are recorded with this Agreement ("the Guarantor").
+
+2. BACKGROUND
+The Member has won a lottery draw within the first 30% of the rounds of an Equb cycle and will receive the pooled sum before completing their contribution obligations. Under the Association's rules, the payout is released only after a guarantor co-signs this Agreement.
+
+3. GUARANTEE
+3.1 The Guarantor accepts joint liability for all contributions and penalties the Member owes for the remaining rounds of every group covered by the Member's Agreement.
+3.2 If the Member defaults after receiving a payout, the Association will notify the Guarantor that joint liability has been activated, and the Guarantor shall pay the outstanding amounts.
+
+4. ELIGIBILITY
+The Guarantor confirms that they are not currently serving as guarantor for another active early winner on the platform and that they are not on the platform blacklist.
+
+5. DURATION
+This guarantee remains in force until the Member has paid every contribution for the cycle, or until the Association releases the Guarantor in writing.
+
+6. ELECTRONIC SIGNATURE
+By signing electronically, the Guarantor confirms that they have read and understood this Agreement and accept joint liability. The signature, the date and time, the signer's IP address and device information, and a fingerprint of this exact text are stored with this Agreement.
